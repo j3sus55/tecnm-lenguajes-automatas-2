@@ -21,10 +21,6 @@ No se atribuyen revisiones ni commits humanos que no ocurrieron.
 Ejecución en Windows sobre la etiqueta `v0.1-hito1`, commit `5199f15`, con `tests/run.py --hito1`.
 
 
-![Resultados de las pruebas del Hito 1](captura_pruebas_hitos_1_a_3.jpg)
-
-Captura de la [ejecución en Linux del 5 de noviembre de 2026](https://github.com/j3sus55/tecnm-lenguajes-automatas-2/actions/runs/42102391957/job/127508284283), revisión `058a674`.
-
 Resultado real en Linux: **Hito 1: 4/4 pruebas superadas**.
 Suite completa: 20/20. Casos adicionales: 24/24.
 También pasan con AddressSanitizer y UndefinedBehaviorSanitizer.
