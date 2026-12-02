@@ -16,9 +16,9 @@ No se atribuyen revisiones ni commits humanos que no ocurrieron.
 
 ## Pruebas
 
-![Resultados de las pruebas del Hito 3](captura_pruebas_hitos_1_a_3.jpg)
+![Pruebas del Hito 3 en Ubuntu: 15 de 15 superadas](captura_hito3_ubuntu.png)
 
-Captura de la [ejecución en Linux del 5 de noviembre de 2026](https://github.com/j3sus55/tecnm-lenguajes-automatas-2/actions/runs/42102391957/job/127508284283), revisión `058a674`.
+Ejecución de `make test-hito3` en Ubuntu (WSL) sobre `v0.3-hito3`, commit `7ea2610`.
 
 Resultado real en Linux: **Hito 3: 15/15 pruebas superadas**.
 Suite completa: 20/20. Casos adicionales: 24/24.
