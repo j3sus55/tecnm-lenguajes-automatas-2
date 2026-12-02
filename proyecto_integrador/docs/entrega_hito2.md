@@ -16,9 +16,9 @@ No se atribuyen revisiones ni commits humanos que no ocurrieron.
 
 ## Pruebas
 
-![Resultados de las pruebas del Hito 2](captura_pruebas_hitos_1_a_3.jpg)
+![Pruebas del Hito 2 en Ubuntu: 14 de 14 superadas](captura_hito2_ubuntu.png)
 
-Captura de la [ejecución en Linux del 5 de noviembre de 2026](https://github.com/j3sus55/tecnm-lenguajes-automatas-2/actions/runs/42102391957/job/127508284283), revisión `058a674`.
+Ejecución de `make test-hito2` en Ubuntu (WSL) sobre `v0.2-hito2`, commit `5199f15`.
 
 Resultado real en Linux: **Hito 2: 14/14 pruebas superadas**.
 Suite completa: 20/20. Casos adicionales: 24/24.
