@@ -11,6 +11,19 @@ Consultar README y docs/diseno.md para comandos, interfaces y decisiones.
 
 ## Pruebas
 
+Transcripción de la ejecución mostrada en la captura de Ubuntu:
+
+```bash
+cd "/mnt/c/Users/EQUIPO 10/Lenguajito-hito2/proyecto_integrador"
+git rev-parse --short HEAD
+make test-hito2
+5199f15
+cc -std=c11 -Wall -Wextra -Werror -O2 -o lenguajito src/ast.c src/codegen.c src/compilador.c src/lexer.c src/main.c src/parser.c src/semantica.c src/tac.c
+python3 tests/run.py --hito2
+
+Hito 2: 14/14 pruebas superadas
+```
+
 ![Pruebas del Hito 2 en Ubuntu: 14 de 14 superadas](captura_hito2_ubuntu.png)
 
 Ejecución de `make test-hito2` en Ubuntu (WSL) sobre `v0.2-hito2`, commit `5199f15`.
