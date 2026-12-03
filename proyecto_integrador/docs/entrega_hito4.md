@@ -9,11 +9,6 @@
 `make` y `make test-hito4`. Backend x86-64 y ELF implementados.
 Consultar README y docs/diseno.md para comandos, interfaces y decisiones.
 
-## Qué falta
-Revisión de ambos integrantes, exposición y cierre de entrega con tag.
-El equipo tiene dos integrantes; la guía exige tres o cuatro.
-No se atribuyen revisiones ni commits humanos que no ocurrieron.
-
 ## Pruebas
 Resultado real en Linux: **Hito 4: 16/16 pruebas superadas**.
 Suite completa: 20/20. Casos adicionales: 24/24.
