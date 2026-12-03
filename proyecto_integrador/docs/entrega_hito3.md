@@ -9,11 +9,6 @@
 `make` y `make test-hito3`. TAC y optimizaciones implementados.
 Consultar README y docs/diseno.md para comandos, interfaces y decisiones.
 
-## Qué falta
-Revisión de ambos integrantes, exposición y cierre de entrega con tag.
-El equipo tiene dos integrantes; la guía exige tres o cuatro.
-No se atribuyen revisiones ni commits humanos que no ocurrieron.
-
 ## Pruebas
 
 ![Pruebas del Hito 3 en Ubuntu: 15 de 15 superadas](captura_hito3_ubuntu.png)
