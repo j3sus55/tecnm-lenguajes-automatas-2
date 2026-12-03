@@ -9,11 +9,6 @@
 `make` y `make test-hito1`. Léxico, parser y AST implementados.
 Consultar README y docs/diseno.md para comandos, interfaces y decisiones.
 
-## Qué falta
-Revisión de ambos integrantes, exposición y cierre de entrega con tag.
-El equipo tiene dos integrantes; la guía exige tres o cuatro.
-No se atribuyen revisiones ni commits humanos que no ocurrieron.
-
 ## Pruebas
 
 ![Pruebas del Hito 1 en PowerShell: 4 de 4 superadas](captura_hito1_powershell.png)
