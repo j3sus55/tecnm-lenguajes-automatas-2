@@ -11,6 +11,46 @@ Consultar README y docs/diseno.md para comandos, interfaces y decisiones.
 
 ## Pruebas
 
+Transcripción de la ejecución mostrada en la captura de Ubuntu:
+
+```bash
+cd ~
+git clone --branch v0.3-hito3 https://github.com/j3sus55/tecnm-lenguajes-automatas-2.git lenguajito-hito3
+cd lenguajito-hito3/proyecto_integrador
+git rev-parse --short HEAD
+make test-hito3
+
+Cloning into 'lenguajito-hito3'...
+remote: Enumerating objects: 1177, done.
+remote: Counting objects: 100% (239/239), done.
+remote: Compressing objects: 100% (91/91), done.
+remote: Total 1177 (delta 183), reused 155 (delta 148), pack-reused 938 (from 2)
+Receiving objects: 100% (1177/1177), 957.95 KiB | 887.00 KiB/s, done.
+Resolving deltas: 100% (659/659), done.
+Note: switching to '7ea26109bc7ad2a10b9c9410d5cb66598693d530'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+7ea2610
+cc -std=c11 -Wall -Wextra -Werror -O2 -o lenguajito src/ast.c src/codegen.c src/compilador.c src/lexer.c src/main.c src/parser.c src/semantica.c src/tac.c
+python3 tests/run.py --hito3
+
+Hito 3: 15/15 pruebas superadas
+```
+
 ![Pruebas del Hito 3 en Ubuntu: 15 de 15 superadas](captura_hito3_ubuntu.png)
 
 Ejecución de `make test-hito3` en Ubuntu (WSL) sobre `v0.3-hito3`, commit `7ea2610`.
