@@ -11,6 +11,18 @@ Consultar README y docs/diseno.md para comandos, interfaces y decisiones.
 
 ## Pruebas
 
+Transcripción de la ejecución mostrada en la captura de PowerShell:
+
+```powershell
+Set-Location "$env:USERPROFILE\Documents\Codex\2026-12-02\oy\work\hito1-pruebas\proyecto_integrador"
+git rev-parse --short HEAD
+5199f15
+$env:PYTHONIOENCODING = 'utf-8'
+& 'C:\Program Files\pgAdmin 4\python\python.exe' tests/run.py --hito1
+
+Hito 1: 4/4 pruebas superadas
+```
+
 ![Pruebas del Hito 1 en PowerShell: 4 de 4 superadas](captura_hito1_powershell.png)
 
 Ejecución en Windows sobre la etiqueta `v0.1-hito1`, commit `5199f15`, con `tests/run.py --hito1`.
