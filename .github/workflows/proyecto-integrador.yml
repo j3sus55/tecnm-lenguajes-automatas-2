@@ -1,0 +1,35 @@
+name: Proyecto integrador
+
+on:
+  push:
+    paths:
+      - "proyecto_integrador/**"
+      - ".github/workflows/proyecto-integrador.yml"
+  pull_request:
+    paths:
+      - "proyecto_integrador/**"
+      - ".github/workflows/proyecto-integrador.yml"
+  workflow_dispatch:
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: proyecto_integrador
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar con GCC
+        run: make clean all
+      - name: Probar Hito 1
+        run: make test-hito1
+      - name: Probar Hito 2
+        run: make test-hito2
+      - name: Probar Hito 3
+        run: make test-hito3
+      - name: Probar suite completa
+        run: make test
+      - name: Probar pruebas propias
+        run: python3 tests/propias/run.py
+      - name: Unitarias de codigo muerto
+        run: python3 tests/propias/test_temporales.py

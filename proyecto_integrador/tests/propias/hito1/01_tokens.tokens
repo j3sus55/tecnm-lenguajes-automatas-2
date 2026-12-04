@@ -1,0 +1,11 @@
+1:1 KW int
+1:5 ID x
+1:7 OP =
+1:9 NUM 10
+1:11 DELIM ;
+2:1 KW print
+2:6 DELIM (
+2:7 ID x
+2:8 DELIM )
+2:9 DELIM ;
+3:1 EOF 

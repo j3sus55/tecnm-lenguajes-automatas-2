@@ -1,0 +1,1 @@
+(programa (declarar x) (si (num 1) (entonces (bloque (asignar x (num 1)))) (si_no (bloque (asignar x (num 2))))) (imprimir (var x)))
