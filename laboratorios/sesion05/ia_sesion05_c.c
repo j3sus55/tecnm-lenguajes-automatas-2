@@ -1,38 +1,37 @@
 #include "api_sesion05.h"
+#include <stdbool.h>
 #include <stdio.h>
 #include <string.h>
 
-static void append_token(char *buf, int cap, const char *token) {
-    size_t current_len = strlen(buf);
-    size_t token_len = strlen(token);
-    size_t needed = current_len + token_len + (current_len > 0 ? 1 : 0);
-    
-    if (needed >= (size_t)cap) return;
-    
-    if (current_len > 0) {
-        buf[current_len] = ' ';
-        buf[current_len + 1] = '\0';
-    }
-    strncat(buf, token, cap - strlen(buf) - 1);
-}
+static bool emitir(const ASTNode *n, char *buf, size_t cap)
+{
+    if (n == NULL) return true;
+    if (!emitir(n->izq, buf, cap) || !emitir(n->der, buf, cap)) return false;
 
-static void postorden_rec(ASTNode *n, char *buf, int cap) {
-    if (n == NULL) return;
-    postorden_rec(n->izq, buf, cap);
-    postorden_rec(n->der, buf, cap);
-    
     char token[32];
+    int longitud;
     if (n->tipo == NODO_NUM) {
-        snprintf(token, sizeof(token), "%d", n->valor);
+        longitud = snprintf(token, sizeof token, "%d", n->valor);
     } else {
         token[0] = n->op;
         token[1] = '\0';
+        longitud = 1;
     }
-    append_token(buf, cap, token);
+
+    size_t usado = strlen(buf);
+    size_t separador = usado != 0;
+    if (longitud < 0 || (size_t)longitud >= sizeof token ||
+        separador + (size_t)longitud >= cap - usado) return false;
+
+    if (separador) buf[usado++] = ' ';
+    memcpy(buf + usado, token, (size_t)longitud);
+    buf[usado + (size_t)longitud] = '\0';
+    return true;
 }
 
-void postorden(ASTNode *n, char *buf, int cap) {
-    if (buf != NULL && cap > 0) buf[0] = '\0';
-    if (n == NULL || buf == NULL || cap <= 0) return;
-    postorden_rec(n, buf, cap);
+void postorden(ASTNode *n, char *buf, int cap)
+{
+    if (buf == NULL || cap <= 0) return;
+    buf[0] = '\0';
+    (void)emitir(n, buf, (size_t)cap);
 }
