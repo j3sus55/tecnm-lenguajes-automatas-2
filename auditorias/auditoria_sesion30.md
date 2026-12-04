@@ -402,9 +402,11 @@ Ambas implementaciones recorren en postorden los `n` nodos del árbol y realizan
 
 La línea anterior pertenece a la plantilla. El harness adjunto ejecutó seis verificaciones sobre cuatro formas de AST. Compilé cada implementación por separado con el harness original mediante Microsoft Visual C++ (`cl`, herramientas MSVC 14.51.36231) con `/std:c11 /W4 /WX /utf-8`. Ambas ejecuciones superaron las seis verificaciones y terminaron con código `0`.
 
-Las pruebas complementarias comprobaron la conservación de una división entre cero bajo una multiplicación por cero, el rechazo de una división emitida con `max = 0`, un búfer de resultado demasiado corto, la eliminación de `(x + y) * 0` con cero filas disponibles, la identidad `(x + y) * 1`, un hijo ausente y la conservación de un producto constante fuera de rango. También comprobaron que una fila testigo situada fuera de `max` quedó intacta. Ambos ejecutables complementarios terminaron con código `0`. Quedan pendientes la compilación con GCC y las opciones exactas del laboratorio, la comprobación dinámica de memoria, una prueba de profundidad extrema y una prueba que inyecte un fallo de `realloc`.
+Las pruebas complementarias comprobaron la conservación de una división entre cero bajo una multiplicación por cero, el rechazo de una división emitida con `max = 0`, un búfer de resultado demasiado corto, la eliminación de `(x + y) * 0` con cero filas disponibles, la identidad `(x + y) * 1`, un hijo ausente y la conservación de un producto constante fuera de rango. También comprobaron que una fila testigo situada fuera de `max` quedó intacta. Ambos ejecutables complementarios terminaron con código `0`. Quedan pendientes la comprobación dinámica de memoria, una prueba de profundidad extrema y una prueba que inyecte un fallo de `realloc`.
 
 ### Salida del harness
+La salida de abajo coincide línea por línea con la de las dos celdas del verificador ejecutadas en Google Colab con GCC 13.3.0 y `-std=c11 -Wall -Wextra -Werror`. Ambas superaron 6/6 pruebas.
+
 Ambas implementaciones produjeron la misma salida.
 
 ```text
@@ -433,4 +435,4 @@ TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion30.md
 > El modelo entregado contempla el caso `(10 / -0) * -0`, ausente del harness original. Aplicar `x * 0` permite devolver el literal `0`, pero borrar las instrucciones de sus hijos también borraría la división que el contrato exige enviar al backend. Lo verifiqué en ambas versiones con capacidad para una sola fila. Las aserciones comprobaron que la función devolvió `1`, que la fila válida fue exactamente `_t0 = 10 / -0`, que `resultado` fue `"0"` y que la fila testigo siguiente quedó intacta. El indicador `pendiente` conserva la división y permite omitir la multiplicación.
 
 ---
-**Firma digital:** [mi usuario de GitHub]
+**Firma digital:** `j3sus55`

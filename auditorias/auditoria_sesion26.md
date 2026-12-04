@@ -183,9 +183,11 @@ La primera pasada calcula las longitudes con `snprintf(NULL, 0, ...)`. La segund
 
 Compilé por separado `artesano_sesion26_c.c` e `ia_sesion26_c.c` con el harness original, usando Microsoft Visual C++ (`cl`, herramientas MSVC 14.51.36231) en Windows con `/std:c11 /W4 /WX /utf-8`. Ambos ejecutables superaron los seis casos del harness y terminaron con código de salida `0`.
 
-En ambos ejecutables complementarios, las aserciones verificaron capacidad de filas insuficiente, rechazo de una instrucción larga sin escritura parcial, uso exacto de las filas disponibles, `a1 == NULL` con `a2` presente, `CALL` sin asignación, `RETURN` sin valor y las capacidades de retorno `0` y `4`. Ambos terminaron con código `0`. Quedan pendientes una ejecución con GCC y las opciones exactas del laboratorio, y una pasada con un detector de accesos fuera de límites.
+En ambos ejecutables complementarios, las aserciones verificaron capacidad de filas insuficiente, rechazo de una instrucción larga sin escritura parcial, uso exacto de las filas disponibles, `a1 == NULL` con `a2` presente, `CALL` sin asignación, `RETURN` sin valor y las capacidades de retorno `0` y `4`. Ambos terminaron con código `0`. Queda pendiente una pasada con un detector de accesos fuera de límites.
 
 ### Salida del harness
+La salida de abajo coincide línea por línea con la de las dos celdas del verificador ejecutadas en Google Colab con GCC 13.3.0 y `-std=c11 -Wall -Wextra -Werror`. Ambas superaron 6/6 pruebas.
+
 La salida fue idéntica para Artesano y para el código devuelto por el modelo.
 
 ```text
@@ -220,4 +222,4 @@ TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion26.md
 > La implementación del modelo ya contemplaba el rechazo de una instrucción que excede el tamaño de una fila. El harness original deja ese caso sin cubrir. Lo verifiqué en ambas versiones con `n = 1`, cuatro filas disponibles, `a1 = "x"` y un `a2` de 59 caracteres ASCII. El segundo `PARAM` necesitaría 65 bytes de texto más el terminador, aunque el primero sí cabría. Las aserciones comprobaron que `emitir_llamada` devolvió `0`, que `n` siguió en `1` y que las dos filas preparadas como testigo conservaron el texto `"marca"`. Así se comprobó que el rechazo tampoco dejó escrito el primer `PARAM`.
 
 ---
-**Firma digital:** [mi usuario de GitHub]
+**Firma digital:** `j3sus55`

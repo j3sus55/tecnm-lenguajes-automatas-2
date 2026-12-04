@@ -165,9 +165,11 @@ El tiempo es `O(n)` en ambas versiones. Cada fila tiene un ancho fijo de 64 byte
 
 Compilé por separado `artesano_sesion29_c.c` e `ia_sesion29_c.c` con el harness original mediante Microsoft Visual C++ (`cl`, herramientas MSVC 14.51.36231), con `/std:c11 /W4 /WX /utf-8`. Ambas ejecuciones superaron los seis casos y terminaron con código `0`.
 
-También ejecuté aserciones complementarias sobre el prefijo completo después de compactar. Cubrieron etiquetas consecutivas, un terminador dentro de la zona muerta, una cola sin etiqueta posterior, una fila vacía descartada y la distinción entre `RETURN` y `RETURNED`. Comprobaron además que `IF x GOTO B` se conserva, que una segunda pasada mantiene el tamaño, que una lista vacía admite `NULL` con `n = 0`, que se acepta una etiqueta de 63 caracteres y que se conserva una fila testigo situada fuera de las `n` filas de entrada. Ambos ejecutables complementarios terminaron con código `0`. Quedan pendientes una ejecución con GCC y las opciones exactas del laboratorio, y una comprobación dinámica con un detector de accesos fuera de límites.
+También ejecuté aserciones complementarias sobre el prefijo completo después de compactar. Cubrieron etiquetas consecutivas, un terminador dentro de la zona muerta, una cola sin etiqueta posterior, una fila vacía descartada y la distinción entre `RETURN` y `RETURNED`. Comprobaron además que `IF x GOTO B` se conserva, que una segunda pasada mantiene el tamaño, que una lista vacía admite `NULL` con `n = 0`, que se acepta una etiqueta de 63 caracteres y que se conserva una fila testigo situada fuera de las `n` filas de entrada. Ambos ejecutables complementarios terminaron con código `0`. Queda pendiente una comprobación dinámica con un detector de accesos fuera de límites.
 
 ### Salida del harness
+La salida de abajo coincide línea por línea con la de las dos celdas del verificador ejecutadas en Google Colab con GCC 13.3.0 y `-std=c11 -Wall -Wextra -Werror`. Ambas superaron 6/6 pruebas.
+
 Ambas implementaciones produjeron la misma salida.
 
 ```text
@@ -193,4 +195,4 @@ TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion29.md
 > El modelo ya contemplaba dos etiquetas consecutivas después de una zona muerta. El harness original comprueba una sola etiqueta por caso. En la prueba complementaria coloqué `GOTO A`, dos filas que debían descartarse y, a continuación, `A:` y `B:`. La prueba también incluyó un `RETURN x` alcanzable seguido de una cola sin etiqueta. Las aserciones verificaron que ambas versiones devolvieran `6`, que `A:` y `B:` quedaran juntas en los índices `1` y `2` y que las seis filas conservadas coincidieran exactamente con el prefijo esperado. Así se comprobó que la búsqueda se detiene en la primera etiqueta y que la segunda se conserva en su posición relativa.
 
 ---
-**Firma digital:** [mi usuario de GitHub]
+**Firma digital:** `j3sus55`

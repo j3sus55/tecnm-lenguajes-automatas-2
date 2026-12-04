@@ -258,9 +258,11 @@ En ambas versiones, el tiempo es `O(1 + L)`, donde `L` es la suma de las longitu
 
 Compilé por separado `artesano_sesion28_c.c` e `ia_sesion28_c.c` con el harness original, usando Microsoft Visual C++ (`cl`, herramientas MSVC 14.51.36231) con `/std:c11 /W4 /WX /utf-8`. Las dos ejecuciones superaron los seis casos y terminaron con código `0`.
 
-También ejecuté pruebas complementarias con ambas implementaciones. Las aserciones comprobaron resultados fuera de rango en las cuatro operaciones, literales con sufijo y fuera de rango, `x * 1`, `x * 0`, división por `-00`, división entera negativa, normalización de `-0`, un operador de varios caracteres y capacidades de salida `0` y `3`. Ambos ejecutables complementarios terminaron con código `0`. Quedan pendientes la ejecución con GCC y las opciones exactas del laboratorio, y la comprobación dinámica con un detector de accesos fuera de límites.
+También ejecuté pruebas complementarias con ambas implementaciones. Las aserciones comprobaron resultados fuera de rango en las cuatro operaciones, literales con sufijo y fuera de rango, `x * 1`, `x * 0`, división por `-00`, división entera negativa, normalización de `-0`, un operador de varios caracteres y capacidades de salida `0` y `3`. Ambos ejecutables complementarios terminaron con código `0`. Queda pendiente la comprobación dinámica con un detector de accesos fuera de límites.
 
 ### Salida del harness
+La salida de abajo coincide línea por línea con la de las dos celdas del verificador ejecutadas en Google Colab con GCC 13.3.0 y `-std=c11 -Wall -Wextra -Werror`. Ambas superaron 6/6 pruebas.
+
 El harness produjo la misma salida para ambas implementaciones.
 
 ```text
@@ -286,4 +288,4 @@ TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion28.md
 > El código del modelo ya contemplaba `LLONG_MIN / -1`, un caso que el harness original no cubre. Ambos operandos son enteros válidos y el divisor es distinto de cero, pero el cociente positivo excede `LLONG_MAX` en el compilador utilizado. Verifiqué el caso construyendo el operando izquierdo con `LLONG_MIN` de `<limits.h>` y comprobando con `strcmp` que ambas versiones conservaran exactamente `_t0 = -9223372036854775808 / -1`. Artesano evita ejecutar la división con signo cuando detecta ese límite. El modelo divide magnitudes sin signo, comprueba el rango positivo y conserva la instrucción original.
 
 ---
-**Firma digital:** [mi usuario de GitHub]
+**Firma digital:** `j3sus55`
