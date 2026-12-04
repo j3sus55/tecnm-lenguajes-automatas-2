@@ -267,7 +267,9 @@ Queda pendiente repetir la compilación y ejecución con GCC y ampliar las prueb
 
 ### Salida del harness
 
-Salida obtenida en ambas implementaciones, presentada hasta el total. El programa imprime después su mensaje de cierre.
+Ejecutado en Google Colab con GCC 13.3.0 y `-std=c11 -Wall -Wextra -Werror` en un directorio temporal por sesión.
+
+**Artesano**
 
 ```text
 === AUDITORIA SESION 22 - Traductor de AST a TAC con precedencia ===
@@ -292,6 +294,35 @@ Caso                               esperado:              obtenido:             
      -> OK
 
 RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion22.md
+```
+
+**Científico**
+
+```text
+=== AUDITORIA SESION 22 - Traductor de AST a TAC con precedencia ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] a + b * c                          esperado: _t0 = b * c  obtenido: _t0 = b * c  OK
+[ 2] a + b * c (2a linea)
+     esperado: _t1 = a + _t0
+     obtenido: _t1 = a + _t0
+     -> OK
+[ 3] (a + b) * c
+     esperado: _t1 = _t0 * c
+     obtenido: _t1 = _t0 * c
+     -> OK
+[ 4] x * (y - z) + w
+     esperado: _t2 = _t1 + w
+     obtenido: _t2 = _t1 + w
+     -> OK
+[ 5] hoja sin operaciones               esperado: 0            obtenido: 0            OK
+[ 6] (a + b) * (c - d)
+     esperado: _t2 = _t0 * _t1
+     obtenido: _t2 = _t0 * _t1
+     -> OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion22.md
 ```
 
 * [x] Caso base y límites superados sin *Crash* en las pruebas ejecutadas.

@@ -209,7 +209,9 @@ Queda pendiente repetir la compilación y ejecución con GCC y verificar exhaust
 
 ### Salida del harness
 
-Salida obtenida en ambas implementaciones, presentada hasta el total. El programa imprime después su mensaje de cierre.
+Ejecutado en Google Colab con GCC 13.3.0 y `-std=c11 -Wall -Wextra -Werror` en un directorio temporal por sesión.
+
+**Artesano**
 
 ```text
 === AUDITORIA SESION 23 - Etiquetas y saltos incondicionales ===
@@ -222,6 +224,23 @@ Caso                               esperado:              obtenido:             
 [ 6] nueva_etiqueta(L10)                esperado: L10          obtenido: L10          OK
 
 RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion23.md
+```
+
+**Científico**
+
+```text
+=== AUDITORIA SESION 23 - Etiquetas y saltos incondicionales ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] nueva_etiqueta(L0)                 esperado: L0           obtenido: L0           OK
+[ 2] nueva_etiqueta(L5)                 esperado: L5           obtenido: L5           OK
+[ 3] emitir_flujo(GOTO L2)              esperado: GOTO L2      obtenido: GOTO L2      OK
+[ 4] emitir_flujo(marca L2)             esperado: L2:          obtenido: L2:          OK
+[ 5] emitir_flujo(NULL)                 esperado:              obtenido:              OK
+[ 6] nueva_etiqueta(L10)                esperado: L10          obtenido: L10          OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion23.md
 ```
 
 * [x] Caso base y límites superados sin *Crash* en las pruebas ejecutadas.

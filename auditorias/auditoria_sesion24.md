@@ -224,7 +224,9 @@ Queda pendiente repetir las pruebas con GCC y comprobar la ejecución de las ins
 
 ### Salida del harness
 
-Salida obtenida en ambas implementaciones, presentada hasta el total. El programa imprime después su mensaje de cierre.
+Ejecutado en Google Colab con GCC 13.3.0 y `-std=c11 -Wall -Wextra -Werror` en un directorio temporal por sesión.
+
+**Artesano**
 
 ```text
 === AUDITORIA SESION 24 - Saltos condicionales con cortocircuito ===
@@ -252,6 +254,38 @@ Caso                               esperado:              obtenido:             
      -> OK
 
 RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion24.md
+```
+
+**Científico**
+
+```text
+=== AUDITORIA SESION 24 - Saltos condicionales con cortocircuito ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] a && b (primer salto)
+     esperado: IFFALSE a GOTO L9
+     obtenido: IFFALSE a GOTO L9
+     -> OK
+[ 2] a && b (segundo salto)
+     esperado: IFFALSE b GOTO L9
+     obtenido: IFFALSE b GOTO L9
+     -> OK
+[ 3] a && b (dos saltos)                esperado: 2            obtenido: 2            OK
+[ 4] a || b (primer salto)
+     esperado: IFTRUE a GOTO L9
+     obtenido: IFTRUE a GOTO L9
+     -> OK
+[ 5] a || b (segundo salto)
+     esperado: IFTRUE b GOTO L9
+     obtenido: IFTRUE b GOTO L9
+     -> OK
+[ 6] condicion simple (b NULL)
+     esperado: IFFALSE a GOTO L0
+     obtenido: IFFALSE a GOTO L0
+     -> OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion24.md
 ```
 
 * [x] Caso base y límites superados sin *Crash* en las pruebas ejecutadas.
@@ -270,4 +304,4 @@ RESULTADO: 6/6 pruebas superadas
 
 ---
 
-**Firma digital:** [mi usuario de GitHub]
+**Firma digital:** `j3sus55`

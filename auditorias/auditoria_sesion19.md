@@ -275,7 +275,9 @@ gcc -std=c11 -Wall -Wextra -Werror harness_sesion19_c.c ia_sesion19_c.c -o test_
 
 ### Salida del harness
 
-Ambas implementaciones produjeron las siguientes comprobaciones. El harness imprime su mensaje de cierre después del total mostrado.
+Ejecutado en Google Colab con GCC 13.3.0 y `-std=c11 -Wall -Wextra -Werror` en un directorio temporal por sesión.
+
+**Artesano**
 
 ```text
 === AUDITORIA SESION 19 - Offsets de miembros y tamano de struct ===
@@ -288,6 +290,23 @@ Caso                               esperado:              obtenido:             
 [ 6] struct sin campos                  esperado: 0            obtenido: 0            OK
 
 RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion19.md
+```
+
+**Científico**
+
+```text
+=== AUDITORIA SESION 19 - Offsets de miembros y tamano de struct ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] struct char e int: b               esperado: 4            obtenido: 4            OK
+[ 2] struct de tres campos: c           esperado: 8            obtenido: 8            OK
+[ 3] tamano total con padding           esperado: 12           obtenido: 12           OK
+[ 4] double seguido de char             esperado: 16           obtenido: 16           OK
+[ 5] miembro inexistente                esperado: -1           obtenido: -1           OK
+[ 6] struct sin campos                  esperado: 0            obtenido: 0            OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion19.md
 ```
 
 * [x] Caso base y límites de entrada superados sin *Crash* en las pruebas ejecutadas.

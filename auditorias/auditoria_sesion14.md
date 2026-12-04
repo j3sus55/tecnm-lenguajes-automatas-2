@@ -216,7 +216,9 @@ gcc -std=c11 -Wall -Wextra -Werror harness_sesion14_c.c ia_sesion14_c.c -o test_
 
 ### Salida del harness
 
-Ambas versiones produjeron las siguientes comprobaciones. El harness imprime su mensaje de cierre después del total mostrado.
+Ejecutado en Google Colab con GCC 13.3.0 y `-std=c11 -Wall -Wextra -Werror` en un directorio temporal por sesión.
+
+**Artesano**
 
 ```text
 === AUDITORIA SESION 14 - Declaracion previa y redeclaracion ===
@@ -229,6 +231,23 @@ Caso                               esperado:              obtenido:             
 [ 6] declarar nombre vacio              esperado: -1           obtenido: -1           OK
 
 RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion14.md
+```
+
+**Científico**
+
+```text
+=== AUDITORIA SESION 14 - Declaracion previa y redeclaracion ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] usar sin declarar                  esperado: 0            obtenido: 0            OK
+[ 2] usar despues de declarar           esperado: 1            obtenido: 1            OK
+[ 3] redeclarar el mismo nombre         esperado: 0            obtenido: 0            OK
+[ 4] total tras redeclarar              esperado: 1            obtenido: 1            OK
+[ 5] prefijo no es el mismo nombre      esperado: 0            obtenido: 0            OK
+[ 6] declarar nombre vacio              esperado: -1           obtenido: -1           OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion14.md
 ```
 
 * [x] Caso base y límites de capacidad superados sin *Crash* en las pruebas ejecutadas.

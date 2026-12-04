@@ -268,7 +268,9 @@ Queda pendiente repetir las pruebas con GCC, verificar exhaustivamente las longi
 
 ### Salida del harness
 
-Salida obtenida en ambas implementaciones, presentada hasta el total. El programa imprime después su mensaje de cierre.
+Ejecutado en Google Colab con GCC 13.3.0 y `-std=c11 -Wall -Wextra -Werror` en un directorio temporal por sesión.
+
+**Artesano**
 
 ```text
 === AUDITORIA SESION 27 - Desplazamientos para arreglos 1D y 2D ===
@@ -284,6 +286,26 @@ Caso                               esperado:              obtenido:             
 [ 6] base NULL (sin acceso)             esperado: 0            obtenido: 0            OK
 
 RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion27.md
+```
+
+**Científico**
+
+```text
+=== AUDITORIA SESION 27 - Desplazamientos para arreglos 1D y 2D ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] 1D: i * 4                          esperado: _t0 = i * 4  obtenido: _t0 = i * 4  OK
+[ 2] 1D: A[_t0]                         esperado: _t1 = A[_t0] obtenido: _t1 = A[_t0] OK
+[ 3] 2D: i * 3                          esperado: _t0 = i * 3  obtenido: _t0 = i * 3  OK
+[ 4] 2D: offset por ancho
+     esperado: _t2 = _t1 * 4
+     obtenido: _t2 = _t1 * 4
+     -> OK
+[ 5] 2D: M[_t2]                         esperado: _t3 = M[_t2] obtenido: _t3 = M[_t2] OK
+[ 6] base NULL (sin acceso)             esperado: 0            obtenido: 0            OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion27.md
 ```
 
 La revisión del código confirmó controles de capacidad, longitud y contador, además de ausencia de reservas dinámicas. Las comprobaciones de memoria realizadas se basaron en revisión del código y conservación de centinelas durante las pruebas.
@@ -304,4 +326,4 @@ La revisión del código confirmó controles de capacidad, longitud y contador, 
 
 ---
 
-**Firma digital:** [mi usuario de GitHub]
+**Firma digital:** `j3sus55`

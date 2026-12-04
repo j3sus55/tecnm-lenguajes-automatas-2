@@ -226,7 +226,9 @@ Queda pendiente repetir las pruebas con GCC y evaluar cadenas de gran profundida
 
 ### Salida del harness
 
-Salida obtenida en ambas implementaciones, presentada hasta el total de pruebas. El programa imprime después su mensaje de cierre.
+Ejecutado en Google Colab con GCC 13.3.0 y `-std=c11 -Wall -Wextra -Werror` en un directorio temporal por sesión.
+
+**Artesano**
 
 ```text
 === AUDITORIA SESION 20 - Resolucion de nombres y visibilidad ===
@@ -239,6 +241,23 @@ Caso                               esperado:              obtenido:             
 [ 6] ambito NULL                        esperado: -2           obtenido: -2           OK
 
 RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion20.md
+```
+
+**Científico**
+
+```text
+=== AUDITORIA SESION 20 - Resolucion de nombres y visibilidad ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] nombre en el ambito actual         esperado: 0            obtenido: 0            OK
+[ 2] nombre dos niveles arriba          esperado: 2            obtenido: 2            OK
+[ 3] shadowing gana el interno          esperado: 0            obtenido: 0            OK
+[ 4] nombre no visible                  esperado: -1           obtenido: -1           OK
+[ 5] visibles sin repetir               esperado: 3            obtenido: 3            OK
+[ 6] ambito NULL                        esperado: -2           obtenido: -2           OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion20.md
 ```
 
 * [x] Caso base y límites superados sin *Crash* en las pruebas ejecutadas.

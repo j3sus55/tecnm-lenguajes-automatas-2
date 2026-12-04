@@ -143,6 +143,27 @@ int insertar_simbolo(Simbolo *tabla[], unsigned int cubetas,
 *Pruebas ejecutadas:* Manejo de claves duplicadas y colisiones, hash de la clave vacía y de `abc`, conservación del offset y rechazo de una tabla nula. El harness original se compiló con MSVC en modo C11 (`/W4 /WX`). Se compilaron dos implementaciones distintas por separado. Ambas pasaron 6 de 6 y produjeron la salida de abajo.
 
 ### Salida del harness
+
+Ejecutado en Google Colab con GCC 13.3.0 y `-std=c11 -Wall -Wextra -Werror` en un directorio temporal por sesión.
+
+**Artesano**
+
+```text
+=== AUDITORIA SESION 11 - Tabla hash con encadenamiento ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] hash_djb2("")                      esperado: 5381         obtenido: 5381         OK
+[ 2] hash_djb2("abc")                   esperado: 193485963    obtenido: 193485963    OK
+[ 3] insertar x dos veces               esperado: 0            obtenido: 0            OK
+[ 4] dos claves, una cubeta             esperado: 2            obtenido: 2            OK
+[ 5] offset de beta en cadena           esperado: 4            obtenido: 4            OK
+[ 6] insertar en tabla NULL             esperado: -1           obtenido: -1           OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion11.md
+```
+
+**Científico**
+
 ```text
 === AUDITORIA SESION 11 - Tabla hash con encadenamiento ===
 Caso                               esperado:              obtenido:              resultado

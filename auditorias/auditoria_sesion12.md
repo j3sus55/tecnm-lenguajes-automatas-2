@@ -217,7 +217,9 @@ gcc -std=c11 -Wall -Wextra -Werror harness_sesion12_c.c ia_sesion12_c.c -o test_
 
 ### Salida del harness
 
-Las dos implementaciones produjeron estas seis comprobaciones. El harness imprime su mensaje de cierre después del total mostrado.
+Ejecutado en Google Colab con GCC 13.3.0 y `-std=c11 -Wall -Wextra -Werror` en un directorio temporal por sesión.
+
+**Artesano**
 
 ```text
 === AUDITORIA SESION 12 - Registro de simbolo y offsets alineados ===
@@ -230,6 +232,23 @@ Caso                               esperado:              obtenido:             
 [ 6] registro NULL                      esperado: -1           obtenido: -1           OK
 
 RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion12.md
+```
+
+**Científico**
+
+```text
+=== AUDITORIA SESION 12 - Registro de simbolo y offsets alineados ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] ancho_de_tipo("int")               esperado: 4            obtenido: 4            OK
+[ 2] ancho_de_tipo("double")            esperado: 8            obtenido: 8            OK
+[ 3] int en cursor 0                    esperado: 4            obtenido: 4            OK
+[ 4] char e int: offset de b            esperado: 4            obtenido: 4            OK
+[ 5] double desde cursor 4              esperado: 8            obtenido: 8            OK
+[ 6] registro NULL                      esperado: -1           obtenido: -1           OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion12.md
 ```
 
 - [x] Los seis casos del harness terminaron sin fallos.

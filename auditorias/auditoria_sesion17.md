@@ -221,7 +221,9 @@ gcc -std=c11 -Wall -Wextra -Werror harness_sesion17_c.c ia_sesion17_c.c -o test_
 
 ### Salida del harness
 
-Ambas implementaciones produjeron las siguientes comprobaciones. El harness imprime su mensaje de cierre después del total mostrado.
+Ejecutado en Google Colab con GCC 13.3.0 y `-std=c11 -Wall -Wextra -Werror` en un directorio temporal por sesión.
+
+**Artesano**
 
 ```text
 === AUDITORIA SESION 17 - Validacion de retornos y rutas ===
@@ -234,6 +236,23 @@ Caso                               esperado:              obtenido:             
 [ 6] cero rutas de ejecucion            esperado: -1           obtenido: -1           OK
 
 RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion17.md
+```
+
+**Científico**
+
+```text
+=== AUDITORIA SESION 17 - Validacion de retornos y rutas ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] int con int y dos rutas            esperado: 0            obtenido: 0            OK
+[ 2] void devuelve valor                esperado: 1            obtenido: 1            OK
+[ 3] ruta sin retorno                   esperado: 2            obtenido: 2            OK
+[ 4] double acepta int                  esperado: 0            obtenido: 0            OK
+[ 5] int no acepta double               esperado: 1            obtenido: 1            OK
+[ 6] cero rutas de ejecucion            esperado: -1           obtenido: -1           OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion17.md
 ```
 
 * [x] Caso base y límites de entrada superados sin *Crash* en las pruebas ejecutadas.

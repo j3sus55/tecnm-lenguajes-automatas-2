@@ -178,7 +178,9 @@ gcc -std=c11 -Wall -Wextra -Werror harness_sesion15_c.c ia_sesion15_c.c -o test_
 
 ### Salida del harness
 
-Ambas versiones produjeron las siguientes comprobaciones. El harness imprime su mensaje de cierre después del total mostrado.
+Ejecutado en Google Colab con GCC 13.3.0 y `-std=c11 -Wall -Wextra -Werror` en un directorio temporal por sesión.
+
+**Artesano**
 
 ```text
 === AUDITORIA SESION 15 - Push y pop de ambitos ===
@@ -191,6 +193,23 @@ Caso                               esperado:              obtenido:             
 [ 6] profundidad tras pop               esperado: 2            obtenido: 2            OK
 
 RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion15.md
+```
+
+**Científico**
+
+```text
+=== AUDITORIA SESION 15 - Push y pop de ambitos ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] nombre del ambito nuevo            esperado: if           obtenido: if           OK
+[ 2] profundidad con dos push           esperado: 3            obtenido: 3            OK
+[ 3] pop devuelve el padre              esperado: 1            obtenido: 1            OK
+[ 4] pop sobre la raiz                  esperado: 1            obtenido: 1            OK
+[ 5] push con padre NULL                esperado: 1            obtenido: 1            OK
+[ 6] profundidad tras pop               esperado: 2            obtenido: 2            OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion15.md
 ```
 
 * [x] Caso base y límites de entrada comprobados sin *Crash* en las pruebas ejecutadas.

@@ -227,7 +227,9 @@ gcc -std=c11 -Wall -Wextra -Werror harness_sesion13_c.c ia_sesion13_c.c -o test_
 
 ### Salida del harness
 
-Las dos versiones produjeron las siguientes comprobaciones. El harness imprime su mensaje de cierre después del total mostrado.
+Ejecutado en Google Colab con GCC 13.3.0 y `-std=c11 -Wall -Wextra -Werror` en un directorio temporal por sesión.
+
+**Artesano**
 
 ```text
 === AUDITORIA SESION 13 - Pila de ambitos y busqueda jerarquica ===
@@ -240,6 +242,23 @@ Caso                               esperado:              obtenido:             
 [ 6] nombre no declarado                esperado: (nulo)       obtenido: (nulo)       OK
 
 RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion13.md
+```
+
+**Científico**
+
+```text
+=== AUDITORIA SESION 13 - Pila de ambitos y busqueda jerarquica ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] declarar(&g, "x")                  esperado: 1            obtenido: 1            OK
+[ 2] buscar en el mismo ambito          esperado: global       obtenido: global       OK
+[ 3] buscar subiendo al padre           esperado: global       obtenido: global       OK
+[ 4] shadowing en el hijo               esperado: bloque       obtenido: bloque       OK
+[ 5] tres niveles hasta la raiz         esperado: raiz         obtenido: raiz         OK
+[ 6] nombre no declarado                esperado: (nulo)       obtenido: (nulo)       OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion13.md
 ```
 
 * [x] Caso base y límites de capacidad superados sin *Crash* en las pruebas ejecutadas.
