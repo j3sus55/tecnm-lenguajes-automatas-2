@@ -1,4 +1,7 @@
 #include "api_sesion04.h"
+#include <limits.h>
+#include <stdbool.h>
+#include <stdint.h>
 #include <stdlib.h>
 
 ASTNode *crear_numero(int v)
@@ -45,41 +48,35 @@ ASTNode *crear_binario(char op, ASTNode *izq, ASTNode *der)
     return n;
 }
 
+/* Separa el estado de la evaluación de valores válidos como -1. */
+static bool evaluar_nodo(const ASTNode *n, int *valor)
+{
+    if (n == NULL) return false;
+    if (n->tipo == NODO_NUM) {
+        *valor = n->valor;
+        return true;
+    }
+    if (n->tipo != NODO_BINOP) return false;
+
+    int izq, der;
+    if (!evaluar_nodo(n->izq, &izq) || !evaluar_nodo(n->der, &der)) {
+        return false;
+    }
+
+    int64_t resultado;
+    switch (n->op) {
+        case '+': resultado = (int64_t)izq + der; break;
+        case '-': resultado = (int64_t)izq - der; break;
+        case '*': resultado = (int64_t)izq * der; break;
+        default: return false;
+    }
+    if (resultado < INT_MIN || resultado > INT_MAX) return false;
+    *valor = (int)resultado;
+    return true;
+}
+
 int evaluar(ASTNode *n)
 {
-    int izquierda;
-    int derecha;
-
-    if (n == NULL) {
-        return -1;
-    }
-
-    if (n->tipo == NODO_NUM) {
-        return n->valor;
-    }
-
-    if (n->tipo != NODO_BINOP) {
-        return -1;
-    }
-
-    izquierda = evaluar(n->izq);
-    derecha = evaluar(n->der);
-
-    if (izquierda == -1 || derecha == -1) {
-        return -1;
-    }
-
-    switch (n->op) {
-        case '+':
-            return izquierda + derecha;
-
-        case '-':
-            return izquierda - derecha;
-
-        case '*':
-            return izquierda * derecha;
-
-        default:
-            return -1;
-    }
+    int valor;
+    return evaluar_nodo(n, &valor) ? valor : -1;
 }
