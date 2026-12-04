@@ -1,4 +1,5 @@
 #include "api_sesion03.h"
+#include <limits.h>
 #include <stdio.h>
 
 int escribir_texto(const char *ruta, const char *texto)
@@ -29,44 +30,24 @@ int escribir_texto(const char *ruta, const char *texto)
 
 int contar_lineas(const char *ruta)
 {
-    FILE *archivo;
-    int caracter;
+    if (ruta == NULL) return -1;
+    FILE *archivo = fopen(ruta, "r");
+    if (archivo == NULL) return -1;
+
     int lineas = 0;
-    int hay_contenido = 0;
-    int ultimo_caracter = '\0';
-
-    if (ruta == NULL) {
-        return -1;
-    }
-
-    archivo = fopen(ruta, "r");
-
-    if (archivo == NULL) {
-        return -1;
-    }
-
+    int inicio_de_linea = 1;
+    int caracter;
     while ((caracter = fgetc(archivo)) != EOF) {
-        hay_contenido = 1;
-
-        if (caracter == '\n') {
-            lineas++;
+        if (inicio_de_linea) {
+            if (lineas == INT_MAX) {
+                fclose(archivo);
+                return -1;
+            }
+            ++lineas;
         }
-
-        ultimo_caracter = caracter;
+        inicio_de_linea = caracter == '\n';
     }
 
-    if (ferror(archivo)) {
-        fclose(archivo);
-        return -1;
-    }
-
-    if (hay_contenido && ultimo_caracter != '\n') {
-        lineas++;
-    }
-
-    if (fclose(archivo) == EOF) {
-        return -1;
-    }
-
-    return lineas;
+    int error = ferror(archivo);
+    return fclose(archivo) == EOF || error ? -1 : lineas;
 }
