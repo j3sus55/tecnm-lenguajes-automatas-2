@@ -1,59 +1,47 @@
-
 # Bitácora de Requerimientos y Auditoría IA — Sesión 03
-
 **Materia:** Lenguajes y Autómatas II (SCD-1016)  
 **Tema:** Google Colab, Mágicos y Flujo de Entrega  
 **Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)  
 **Estudiante:** Jesus Manuel Rangel Aviles  
 **Matrícula:** 24531356  
-**Track:** C
+**Track:** C (el harness evalúa C; la versión en Rust es opcional y no se califica con este harness)  
 
 ---
 
 ## 1. Fase 1: El Artesano (Dificultad Manual)
-
-**Reto:** Escritura y lectura de archivos en C.
-
-La principal dificultad al realizar el ejercicio fue manejar correctamente los archivos con las funciones `fopen()`, `fputc()` y `fgetc()`. También fue necesario comprobar que los archivos se abrieran correctamente y cerrarlos al terminar para evitar errores. Otro problema fue contar correctamente las líneas cuando el archivo está vacío o cuando la última línea no termina con un salto de línea. Para resolverlo, se debe llevar un contador de saltos de línea y verificar si el último carácter leído fue diferente de `'\n'`.
+*Reto:* Escritura y conteo de líneas en archivos  
+*Describe qué problema o restricción de memoria/sintaxis identificaste al codificar a mano:*
+> El código Artesano existente se incluye como referencia asistida por IA. La dificultad es distinguir un archivo vacío de una última línea sin `\n`, y cerrar el flujo incluso cuando falla una lectura o escritura. [Archivo Artesano](../laboratorios/sesion03/artesano_sesion03_c.c)
 
 ---
 
 ## 2. Fase 2: El Científico (Ingeniería de Requerimientos C-R-E-O)
 
 ### 2.1 Matriz de Especificación Formal
-
 | Elemento C-R-E-O | Definición Técnica |
-|---|---|
-| **Contexto (C)** | C11 con GCC, usando bibliotecas estándar y respetando `api_sesion03.h`. |
-| **Rol (R)** | Ingeniero de software especializado en sistemas y compiladores. |
-| **Especificación (E)** | Implementar escritura de archivos y conteo de líneas, considerando archivos vacíos, última línea sin salto y rutas inexistentes. |
-| **Output (O)** | Código modular en C, sin `main()`, compatible con `-Wall -Wextra -Werror`. |
+| :--- | :--- |
+| **Contexto (C)** | C11 con GCC y biblioteca estándar |
+| **Rol (R)** | Ingeniero de software de sistemas y compiladores |
+| **Especificación (E)** | Escritura y recuento de líneas con `stdio.h`. Devuelve `-1` ante errores de archivo. |
+| **Output (O)** | Solo código modular y análisis de complejidad |
 
 ### 2.2 Prompt Estructurado
-
-Actúa como un ingeniero de software especializado en programación de sistemas y compiladores. Implementa en C las funciones declaradas en `api_sesion03.h`:
-
-int escribir_texto(const char *ruta, const char *texto);
-int contar_lineas(const char *ruta);
-
-Requisitos:
-1. La función escribir_texto debe abrir el archivo en modo escritura, guardar el texto y cerrarlo correctamente.
-2. Debe devolver 0 cuando la escritura y el cierre sean exitosos, y -1 si ocurre un error.
-3. La función contar_lineas debe abrir el archivo en modo lectura y contar las líneas correctamente.
-4. Un archivo vacío debe devolver 0 líneas.
-5. La última línea debe contarse aunque no termine con '\n'.
-6. Si la ruta no existe o no se puede abrir, devolver -1.
-7. Cerrar siempre los archivos abiertos.
-8. No incluir main(), porque el harness proporciona esa función.
-9. El código debe compilar con GCC utilizando -std=c11 -Wall -Wextra -Werror.
-10. Entregar código completo y modular, sin bibliotecas no estándar.
+```text
+Implementa escribir_texto y contar_lineas con las firmas de api_sesion03.h.
+Escribe con fopen y fputs. Devuelve 0 al completar o -1 ante error.
+Lee con fgetc y cuenta cada línea al consumir su primer carácter.
+Cuenta también la última línea sin salto. Un archivo vacío cuenta 0.
+Devuelve -1 ante errores de apertura, lectura o cierre, o si el conteo
+no cabe en int. Cierra todo archivo que abras. Entrega código sin main
+y explica la complejidad.
+```
 
 ---
 
 ## 3. Código Devuelto por el Modelo
-
 ```c
 #include "api_sesion03.h"
+#include <limits.h>
 #include <stdio.h>
 
 int escribir_texto(const char *ruta, const char *texto)
@@ -84,154 +72,80 @@ int escribir_texto(const char *ruta, const char *texto)
 
 int contar_lineas(const char *ruta)
 {
-    FILE *archivo;
-    int caracter;
+    if (ruta == NULL) return -1;
+    FILE *archivo = fopen(ruta, "r");
+    if (archivo == NULL) return -1;
+
     int lineas = 0;
-    int hay_contenido = 0;
-    int ultimo_caracter = '\0';
-
-    if (ruta == NULL) {
-        return -1;
-    }
-
-    archivo = fopen(ruta, "r");
-
-    if (archivo == NULL) {
-        return -1;
-    }
-
+    int inicio_de_linea = 1;
+    int caracter;
     while ((caracter = fgetc(archivo)) != EOF) {
-        hay_contenido = 1;
-
-        if (caracter == '\n') {
-            lineas++;
+        if (inicio_de_linea) {
+            if (lineas == INT_MAX) {
+                fclose(archivo);
+                return -1;
+            }
+            ++lineas;
         }
-
-        ultimo_caracter = caracter;
+        inicio_de_linea = caracter == '\n';
     }
 
-    if (ferror(archivo)) {
-        fclose(archivo);
-        return -1;
-    }
-
-    if (hay_contenido && ultimo_caracter != '\n') {
-        lineas++;
-    }
-
-    if (fclose(archivo) == EOF) {
-        return -1;
-    }
-
-    return lineas;
+    int error = ferror(archivo);
+    return fclose(archivo) == EOF || error ? -1 : lineas;
 }
 ```
 
-### Análisis de complejidad
-
-- **escribir_texto():** O(n), donde n es la cantidad de caracteres escritos.
-- **contar_lineas():** O(n), porque recorre el archivo carácter por carácter.
-- **Memoria auxiliar:** O(1), porque utiliza una cantidad constante de variables.
-- **Manejo de errores:** devuelve -1 cuando una ruta no se puede abrir o cuando ocurre un error de lectura o escritura.
+Para `n` caracteres, cada función usa O(n) de tiempo y O(1) de espacio auxiliar.
 
 ---
 
 ## 4. Fase 3: El Auditor (Resultados del Test Harness)
+*Pruebas ejecutadas:* Archivo vacío, sin salto final y ruta inexistente
 
-**Pruebas del laboratorio:**
-1. Escribir un archivo de texto.
-2. Contar tres líneas terminadas en salto de línea.
-3. Contar líneas cuando la última no tiene salto final.
-4. Contar líneas de un archivo vacío.
-5. Intentar leer un archivo inexistente.
-6. Intentar escribir en una ruta inválida.
+### Salida del harness
+Ejecuté el harness oficial en Google Colab con GCC 13.3.0 y `-std=c11 -Wall -Wextra -Werror`.
 
-### Salida esperada del harness
+**Artesano**
 
 ```text
 === AUDITORIA SESION 03 - Archivos: escribir y contar lineas ===
 Caso                               esperado:              obtenido:              resultado
-[ 1] escribir_texto(...)==0         esperado: 0            obtenido: 0            OK
-[ 2] contar_lineas(3 lineas)        esperado: 3            obtenido: 3            OK
-[ 3] contar_lineas(sin salto final) esperado: 2            obtenido: 2            OK
-[ 4] contar_lineas(archivo vacio)   esperado: 0            obtenido: 0            OK
-[ 5] contar_lineas(inexistente)     esperado: -1           obtenido: -1           OK
-[ 6] escribir_texto(ruta invalida)  esperado: -1           obtenido: -1           OK
+[ 1] escribir_texto(...)==0             esperado: 0            obtenido: 0            OK
+[ 2] contar_lineas(3 lineas)            esperado: 3            obtenido: 3            OK
+[ 3] contar_lineas(sin salto final)     esperado: 2            obtenido: 2            OK
+[ 4] contar_lineas(archivo vacio)       esperado: 0            obtenido: 0            OK
+[ 5] contar_lineas(inexistente)         esperado: -1           obtenido: -1           OK
+[ 6] escribir_texto(ruta invalida)      esperado: -1           obtenido: -1           OK
 
 RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE.
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion03.md
 ```
 
-### Lista de auditoría
+**Científico**
 
-- [ ] Caso base y límites superados sin Crash.
-- [ ] No existen accesos fuera de límites ni Memory Leaks.
-- [ ] La complejidad teórica coincide con la implementada.
+```text
+=== AUDITORIA SESION 03 - Archivos: escribir y contar lineas ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] escribir_texto(...)==0             esperado: 0            obtenido: 0            OK
+[ 2] contar_lineas(3 lineas)            esperado: 3            obtenido: 3            OK
+[ 3] contar_lineas(sin salto final)     esperado: 2            obtenido: 2            OK
+[ 4] contar_lineas(archivo vacio)       esperado: 0            obtenido: 0            OK
+[ 5] contar_lineas(inexistente)         esperado: -1           obtenido: -1           OK
+[ 6] escribir_texto(ruta invalida)      esperado: -1           obtenido: -1           OK
 
-Las casillas deben marcarse después de ejecutar el harness y verificar los resultados.
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion03.md
+```
+
+* [x] Caso base y límites superados sin *Crash*.
+* [ ] No existen accesos fuera de límites ni *Memory Leaks*.
+* [x] La complejidad teórica coincide con la implementada.
+
+La revisión del código confirmó el cierre del flujo y el uso de memoria auxiliar constante. El harness se ejecutó sin sanitizadores ni detector de fugas.
 
 ### Reporte Crítico
-
-El principal caso borde que debía considerarse era un archivo cuya última línea no terminara con un salto de línea. Si solamente se contaran los caracteres `'\n'`, el programa no contabilizaría correctamente esa última línea. Para resolverlo, se agregó una variable que registra el último carácter leído y otra que indica si el archivo contiene datos. Al terminar la lectura, se incrementa el contador si existe contenido y el último carácter no es `'\n'`. También se comprobó que los archivos vacíos devuelvan cero y que las rutas inexistentes devuelvan -1. Finalmente, se revisó que todos los archivos abiertos se cierren y que la complejidad temporal sea O(n).
+*¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
+> La última línea sin salto final ya estaba contemplada. El caso 3 del harness escribió `a\nb` sin salto al final y obtuvo 2 en ambas versiones. Científico cuenta la segunda línea cuando lee `b`. El caso 4 comprobó que un archivo vacío devuelve 0. La protección de Científico contra conteos superiores a `INT_MAX` se revisó en el código y queda fuera de las pruebas del harness.
 
 ---
-
 **Firma digital:** `j3sus55`
-
----
-
-## Código para ejecutar en Google Colab
-
-Guarda el código de la sección 3 en `artesano_sesion03_c.c` y ejecuta:
-
-```bash
-!gcc -std=c11 -Wall -Wextra -Werror harness_sesion03_c.c artesano_sesion03_c.c -o test_artesano && ./test_artesano
-```
-
-Para probar la versión de IA, guarda el mismo código en `ia_sesion03_c.c` y ejecuta:
-
-```bash
-!gcc -std=c11 -Wall -Wextra -Werror harness_sesion03_c.c ia_sesion03_c.c -o test_ia && ./test_ia
-```
-
-## Ejecución del harness oficial
-
-Pruebas ejecutadas con MSVC en C11 el 26 de noviembre de 2026, con advertencias tratadas como errores.
-
-[Versión IA](../laboratorios/sesion03/ia_sesion03_c.c) · [Harness oficial](../laboratorios/sesion03/harness_sesion03_c.c)
-
-### Versión IA
-
-```text
-=== AUDITORIA SESION 03 - Archivos: escribir y contar lineas ===
-Caso                               esperado:              obtenido:              resultado
-[ 1] escribir_texto(...)==0             esperado: 0            obtenido: 0            OK
-[ 2] contar_lineas(3 lineas)            esperado: 3            obtenido: 3            OK
-[ 3] contar_lineas(sin salto final)     esperado: 2            obtenido: 2            OK
-[ 4] contar_lineas(archivo vacio)       esperado: 0            obtenido: 0            OK
-[ 5] contar_lineas(inexistente)         esperado: -1           obtenido: -1           OK
-[ 6] escribir_texto(ruta invalida)      esperado: -1           obtenido: -1           OK
-
-RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion03.md
-```
-
-### Archivo Artesano preparado con IA
-
-Esta segunda implementación se preparó con asistencia de IA. La salida se capturó con el harness oficial y MSVC en modo C11, con advertencias tratadas como errores.
-
-[Código de la segunda implementación](../laboratorios/sesion03/artesano_sesion03_c.c)
-
-```text
-=== AUDITORIA SESION 03 - Archivos: escribir y contar lineas ===
-Caso                               esperado:              obtenido:              resultado
-[ 1] escribir_texto(...)==0             esperado: 0            obtenido: 0            OK
-[ 2] contar_lineas(3 lineas)            esperado: 3            obtenido: 3            OK
-[ 3] contar_lineas(sin salto final)     esperado: 2            obtenido: 2            OK
-[ 4] contar_lineas(archivo vacio)       esperado: 0            obtenido: 0            OK
-[ 5] contar_lineas(inexistente)         esperado: -1           obtenido: -1           OK
-[ 6] escribir_texto(ruta invalida)      esperado: -1           obtenido: -1           OK
-
-RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion03.md
-```
