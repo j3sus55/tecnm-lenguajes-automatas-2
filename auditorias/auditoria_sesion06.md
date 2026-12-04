@@ -122,18 +122,11 @@ Las dos funciones usan tiempo `O(1)` y espacio auxiliar `O(1)`. `compatible` hac
 
 *Pruebas ejecutadas:* Asignaciones compatibles e incompatibles y nombres de tipos.
 
-Las dos versiones produjeron la misma salida con el harness original, compilado con MSVC en modo C11. Ambas terminaron con código de salida `0`.
-
-Para repetir las pruebas con GCC, ejecuta cada línea desde la carpeta que contiene el harness, la cabecera y las dos implementaciones.
-
-```sh
-gcc -std=c11 -Wall -Wextra -Werror harness_sesion06_c.c artesano_sesion06_c.c -o test_artesano && ./test_artesano
-gcc -std=c11 -Wall -Wextra -Werror harness_sesion06_c.c ia_sesion06_c.c -o test_ia && ./test_ia
-```
+Ejecuté el harness oficial para ambas implementaciones en Google Colab con GCC 13.3.0 y `-std=c11 -Wall -Wextra -Werror`.
 
 ### Salida del harness
 
-Se muestran las seis comprobaciones hasta el total. El harness imprime `TODO EN VERDE` después del resultado.
+**Artesano**
 
 ```text
 === AUDITORIA SESION 06 - Tabla de compatibilidad de tipos ===
@@ -146,9 +139,26 @@ Caso                               esperado:              obtenido:             
 [ 6] nombre_tipo(ERROR)                 esperado: error        obtenido: error        OK
 
 RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion06.md
 ```
 
-- [x] Los casos base y las pruebas de límites terminaron sin fallos.
+**Científico**
+
+```text
+=== AUDITORIA SESION 06 - Tabla de compatibilidad de tipos ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] compatible(INT,INT)                esperado: 1            obtenido: 1            OK
+[ 2] compatible(FLOAT,INT)              esperado: 1            obtenido: 1            OK
+[ 3] compatible(INT,FLOAT)              esperado: 0            obtenido: 0            OK
+[ 4] compatible(INT,ERROR)              esperado: 0            obtenido: 0            OK
+[ 5] nombre_tipo(INT)                   esperado: int          obtenido: int          OK
+[ 6] nombre_tipo(ERROR)                 esperado: error        obtenido: error        OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion06.md
+```
+
+- [x] Los seis casos del harness oficial terminaron sin fallos en ambas versiones.
 - [x] Artesano valida los índices antes de acceder a la matriz. Ambas implementaciones carecen de reservas dinámicas de memoria.
 - [x] La complejidad teórica coincide con la implementación.
 
@@ -156,46 +166,8 @@ RESULTADO: 6/6 pruebas superadas
 
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
 
-> La comparación `destino >= origen` por sí sola aceptaría `compatible(TIPO_ERROR, TIPO_ERROR)` porque ambos valores son iguales. El harness del laboratorio prueba `TIPO_ERROR` como origen de una asignación a `TIPO_INT`, así que agregué la comprobación de error en ambos operandos a las pruebas complementarias. La versión de IA cubre el caso al validar los dos rangos antes de compararlos. En ambas versiones también se verificaron las 16 combinaciones de tipos, los cuatro nombres y el valor fuera del rango `(Tipo)4`.
+> `TIPO_ERROR` tiene un rango menor a `TIPO_INT`, por lo que una comparación sin validación podría aceptar esa asignación. Ambas implementaciones ya lo rechazaban. El caso 4 del harness oficial comprobó en Colab que `compatible(TIPO_INT, TIPO_ERROR)` devuelve `0` en ambas versiones. Por revisión, Artesano también rechaza `TIPO_ERROR` como destino porque su fila contiene ceros, y Científico lo excluye mediante la validación de rangos.
 
 ---
 
-**Firma digital:** [Usuario de GitHub]
-
-## Ejecución del harness oficial
-
-Pruebas ejecutadas con MSVC en C11 el 26 de noviembre de 2026, con advertencias tratadas como errores.
-
-[Archivo Artesano](../laboratorios/sesion06/artesano_sesion06_c.c) · [Versión IA](../laboratorios/sesion06/ia_sesion06_c.c) · [Harness oficial](../laboratorios/sesion06/harness_sesion06_c.c)
-
-### Archivo Artesano
-
-```text
-=== AUDITORIA SESION 06 - Tabla de compatibilidad de tipos ===
-Caso                               esperado:              obtenido:              resultado
-[ 1] compatible(INT,INT)                esperado: 1            obtenido: 1            OK
-[ 2] compatible(FLOAT,INT)              esperado: 1            obtenido: 1            OK
-[ 3] compatible(INT,FLOAT)              esperado: 0            obtenido: 0            OK
-[ 4] compatible(INT,ERROR)              esperado: 0            obtenido: 0            OK
-[ 5] nombre_tipo(INT)                   esperado: int          obtenido: int          OK
-[ 6] nombre_tipo(ERROR)                 esperado: error        obtenido: error        OK
-
-RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion06.md
-```
-
-### Versión IA
-
-```text
-=== AUDITORIA SESION 06 - Tabla de compatibilidad de tipos ===
-Caso                               esperado:              obtenido:              resultado
-[ 1] compatible(INT,INT)                esperado: 1            obtenido: 1            OK
-[ 2] compatible(FLOAT,INT)              esperado: 1            obtenido: 1            OK
-[ 3] compatible(INT,FLOAT)              esperado: 0            obtenido: 0            OK
-[ 4] compatible(INT,ERROR)              esperado: 0            obtenido: 0            OK
-[ 5] nombre_tipo(INT)                   esperado: int          obtenido: int          OK
-[ 6] nombre_tipo(ERROR)                 esperado: error        obtenido: error        OK
-
-RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion06.md
-```
+**Firma digital:** `j3sus55`
