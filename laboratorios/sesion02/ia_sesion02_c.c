@@ -5,12 +5,13 @@
 NodoToken *agregar_token(NodoToken *cabeza, const char *lexema) {
     if (lexema == NULL) return cabeza;
 
-    NodoToken *nuevo = calloc(1, sizeof *nuevo);
+    NodoToken *nuevo = malloc(sizeof *nuevo);
     if (nuevo == NULL) return cabeza;
 
     size_t longitud = strlen(lexema);
     if (longitud >= sizeof nuevo->lexema) longitud = sizeof nuevo->lexema - 1;
     memcpy(nuevo->lexema, lexema, longitud);
+    nuevo->lexema[longitud] = '\0';
     nuevo->siguiente = NULL;
 
     if (cabeza == NULL) return nuevo;
