@@ -3,7 +3,7 @@
 **Repositorio:** https://github.com/j3sus55/tecnm-lenguajes-automatas-2
 **Fecha de preparación:** 2026-11-05.
 **Estado:** implementación y pruebas listas; revisión humana y demo pendientes.
-**Tag previsto:** v1.0-hito4, todavía no publicado.
+**Tag:** `v1.0-hito4` (publicado el 2026-12-02).
 
 ## Qué funciona
 `make` y `make test-hito4`. Backend x86-64 y ELF implementados.

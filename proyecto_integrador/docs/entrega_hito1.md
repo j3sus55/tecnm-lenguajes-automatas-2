@@ -3,7 +3,7 @@
 **Repositorio:** https://github.com/j3sus55/tecnm-lenguajes-automatas-2
 **Fecha de preparación:** 2026-11-05.
 **Estado:** implementación y pruebas listas; revisión humana y demo pendientes.
-**Tag previsto:** v0.1-hito1, todavía no publicado.
+**Tag:** `v0.1-hito1` (publicado el 2026-12-02).
 
 ## Qué funciona
 `make` y `make test-hito1`. Léxico, parser y AST implementados.
