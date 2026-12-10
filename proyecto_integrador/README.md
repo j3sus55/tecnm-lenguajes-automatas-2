@@ -17,7 +17,7 @@ python3 pruebas_propias/run.py
 
 En Colab, clona el fork y selecciona la rama de implementación:
 ```python
-!git clone https://github.com/j3sus55/tecnm-lenguajes-automatas-2.git
+!git clone https://github.com/bastorafael22-cloud/tecnm-lenguajes-automatas-2.git
 %cd tecnm-lenguajes-automatas-2/proyecto_integrador
 !make
 !make test
@@ -54,7 +54,7 @@ Por la regla de no modificar esa carpeta, las pruebas nuevas están en
 El workflow `Lenguajito C11` conserva logs, comprueba ELF con `file` y
 `readelf` y publica un artefacto Linux con compilador, ensamblador y binario
 de ejemplo. También ejecuta AddressSanitizer y UndefinedBehaviorSanitizer.
-Consultar [evidencia](docs/validacion.md).
+Consultar [evidencia](docs/validacion.md) y [revisión técnica](docs/revision-tecnica.md).
 
 ## Equipo y reparto propuesto para revisión y defensa
 | Integrante | Archivos y revisión asignada |
@@ -72,7 +72,8 @@ personas que no los hicieron.
 ## Qué falta para la entrega académica
 - La guía exige 3–4 integrantes; aquí se registran los dos nombres proporcionados.
   Debe resolverse con el docente.
-- Revisión humana del código y bitácoras por ambos integrantes.
+- Lectura y aceptación del código y las bitácoras por ambos integrantes; la
+  revisión técnica independiente está registrada en `docs/revision-tecnica.md`.
 - Demos presenciales y avances históricos: se proporciona guion, pero no se
   afirma que hayan ocurrido.
 - Los tags académicos deben publicarse sobre la revisión aprobada; consultar
@@ -81,3 +82,4 @@ personas que no los hicieron.
 - No se exige controlar división dinámica entre cero; los tests válidos no la usan.
 
 Diseño: [decisiones](docs/diseno.md). Exposición: [guion](docs/demo.md).
+Revisión técnica: [informe](docs/revision-tecnica.md).

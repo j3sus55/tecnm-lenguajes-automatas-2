@@ -2,6 +2,10 @@
 Todos los comandos se ejecutan desde proyecto_integrador en Linux.
 No constituye evidencia de una exposición ya realizada.
 
+El guion se contrastó con el código y las pruebas de CI. La revisión técnica
+está en [revision-tecnica.md](revision-tecnica.md). El ensayo y la exposición
+presencial siguen pendientes de los integrantes.
+
 ## Hito 1 — 3 minutos
 1. (0:00–0:40) make; explicar lexer y posiciones.
 2. (0:40–1:30) ./lenguajito tests/hito1/01_expresion.lj --tokens

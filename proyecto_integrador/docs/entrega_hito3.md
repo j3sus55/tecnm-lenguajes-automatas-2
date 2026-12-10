@@ -1,9 +1,11 @@
 # Entrega — Hito 3: TAC y optimizaciones
 **Equipo:** Jesus Manuel Rangel Aviles y Rafael Antonio Castillo Basto.
-**Repositorio:** https://github.com/j3sus55/tecnm-lenguajes-automatas-2
+**Repositorio:** https://github.com/bastorafael22-cloud/tecnm-lenguajes-automatas-2
 **Fecha de preparación:** 2026-11-05.
-**Estado:** implementación y pruebas listas; revisión humana y demo pendientes.
-**Tag:** `v0.3-hito3` (publicado el 2026-12-02).
+**Estado:** implementación y pruebas listas; revisión técnica independiente en
+[revision-tecnica.md](revision-tecnica.md); lectura y firma del equipo y demo
+presencial pendientes.
+**Tag:** `v0.3-hito3` (snapshot integrado con pruebas propias; publicado el 2026-12-04).
 
 ## Qué funciona
 `make` y `make test-hito3`. TAC y optimizaciones implementados.
@@ -15,7 +17,7 @@ Transcripción de la ejecución mostrada en la captura de Ubuntu:
 
 ```bash
 cd ~
-git clone --branch v0.3-hito3 https://github.com/j3sus55/tecnm-lenguajes-automatas-2.git lenguajito-hito3
+git clone --branch v0.3-hito3 https://github.com/bastorafael22-cloud/tecnm-lenguajes-automatas-2.git lenguajito-hito3
 cd lenguajito-hito3/proyecto_integrador
 git rev-parse --short HEAD
 make test-hito3
@@ -53,13 +55,16 @@ Hito 3: 15/15 pruebas superadas
 
 ![Pruebas del Hito 3 en Ubuntu: 15 de 15 superadas](captura_hito3_ubuntu.png)
 
-Ejecución de `make test-hito3` en Ubuntu (WSL) sobre `v0.3-hito3`, commit `7ea2610`.
+Registro histórico de ejecución en Ubuntu (WSL), commit `7ea2610` del fork
+original. Para la versión integrada actual, consultar la ejecución del workflow
+de GitHub Actions enlazada en [validación](validacion.md).
 
 Resultado real en Linux: **Hito 3: 15/15 pruebas superadas**.
 Suite completa: 20/20. Casos adicionales: 24/24.
-También pasan con AddressSanitizer y UndefinedBehaviorSanitizer.
-La evidencia está en docs/validacion.md; las pruebas propias están en
-pruebas_propias/run.py sin alterar las doradas.
+El comando `make test-hito3` incluye 15 casos dorados y 4 casos propios del
+Hito 3. `make test` también corre la suite ampliada y las pruebas unitarias.
+Las pruebas propias están en `tests/propias/` y `pruebas_propias/`; las pruebas
+doradas permanecen intactas.
 
 ## Reparto de revisión
 Jesus Manuel Rangel Aviles: lexer, parser, AST y semántica.

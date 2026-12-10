@@ -1,4 +1,4 @@
-name: Lenguajito - Hitos 1 y 2
+name: Lenguajito - Hitos 1 a 4
 
 on:
   push:
@@ -19,3 +19,9 @@ jobs:
         run: make test-hito1
       - name: Probar hito 2
         run: make test-hito2
+      - name: Probar hito 3
+        run: make test-hito3
+      - name: Probar hito 4
+        run: make test-hito4
+      - name: Suite completa
+        run: make test

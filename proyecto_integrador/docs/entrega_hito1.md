@@ -1,9 +1,11 @@
 # Entrega — Hito 1: Léxico, parser y AST
 **Equipo:** Jesus Manuel Rangel Aviles y Rafael Antonio Castillo Basto.
-**Repositorio:** https://github.com/j3sus55/tecnm-lenguajes-automatas-2
+**Repositorio:** https://github.com/bastorafael22-cloud/tecnm-lenguajes-automatas-2
 **Fecha de preparación:** 2026-11-05.
-**Estado:** implementación y pruebas listas; revisión humana y demo pendientes.
-**Tag:** `v0.1-hito1` (publicado el 2026-12-02).
+**Estado:** implementación y pruebas listas; revisión técnica independiente en
+[revision-tecnica.md](revision-tecnica.md); lectura y firma del equipo y demo
+presencial pendientes.
+**Tag:** `v0.1-hito1` (snapshot integrado con pruebas propias; publicado el 2026-12-04).
 
 ## Qué funciona
 `make` y `make test-hito1`. Léxico, parser y AST implementados.
@@ -25,14 +27,17 @@ Hito 1: 4/4 pruebas superadas
 
 ![Pruebas del Hito 1 en PowerShell: 4 de 4 superadas](captura_hito1_powershell.png)
 
-Ejecución en Windows sobre la etiqueta `v0.1-hito1`, commit `5199f15`, con `tests/run.py --hito1`.
+Registro histórico de ejecución en Windows sobre el commit `5199f15`, con
+`tests/run.py --hito1`. Para la versión actual, consultar la ejecución del
+workflow de GitHub Actions enlazada en [validación](validacion.md).
 
 
 Resultado real en Linux: **Hito 1: 4/4 pruebas superadas**.
 Suite completa: 20/20. Casos adicionales: 24/24.
-También pasan con AddressSanitizer y UndefinedBehaviorSanitizer.
-La evidencia está en docs/validacion.md; las pruebas propias están en
-pruebas_propias/run.py sin alterar las doradas.
+El comando `make test-hito1` incluye los 4 casos dorados y 5 casos propios del
+Hito 1. `make test` también corre la suite ampliada y las pruebas unitarias.
+Las pruebas propias están en `tests/propias/` y `pruebas_propias/`; las pruebas
+doradas permanecen intactas.
 
 ## Reparto de revisión
 Jesus Manuel Rangel Aviles: lexer, parser, AST y semántica.

@@ -27,6 +27,8 @@ jobs:
         run: make test-hito2
       - name: Probar Hito 3
         run: make test-hito3
+      - name: Probar Hito 4 y validar ELF
+        run: make test-hito4
       - name: Probar suite completa
         run: make test
       - name: Probar pruebas propias

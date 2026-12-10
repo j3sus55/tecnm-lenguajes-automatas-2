@@ -63,6 +63,15 @@ Además, `run.py` aplica un **invariante** sobre cada `.tac`: no puede quedar un
 temporal `_tN` definido que nadie lea (ese es el criterio real de "eliminación de
 código muerto" del Hito 3). Está cubierto por `test_temporales.py` (8 unitarias).
 
+### Hito 4 - backend y ELF
+
+`hito4/01_backend.lj` y su `.out` son el caso propio de backend. `test_backend.py`
+comprueba que `--asm` emita el esqueleto AT&T esperado, ensambla y enlaza el
+programa, valida ELF64 x86-64 con `file` y `readelf`, ejecuta el ELF y compara
+su salida con la expectativa. Tambien comprueba que
+`--run` produzca la misma salida. Este caso requiere Linux x86-64 y se ejecuta
+con `make test-hito4` y en GitHub Actions.
+
 ## Nota sobre `--run` en Windows
 
 Las 4 pruebas con `.out` ensamblan ELF con ABI de Linux y no corren en Windows

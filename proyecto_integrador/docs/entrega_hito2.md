@@ -1,9 +1,11 @@
 # Entrega — Hito 2: Sentencias, ámbitos y diagnósticos
 **Equipo:** Jesus Manuel Rangel Aviles y Rafael Antonio Castillo Basto.
-**Repositorio:** https://github.com/j3sus55/tecnm-lenguajes-automatas-2
+**Repositorio:** https://github.com/bastorafael22-cloud/tecnm-lenguajes-automatas-2
 **Fecha de preparación:** 2026-11-05.
-**Estado:** implementación y pruebas listas; revisión humana y demo pendientes.
-**Tag:** `v0.2-hito2` (publicado el 2026-12-02).
+**Estado:** implementación y pruebas listas; revisión técnica independiente en
+[revision-tecnica.md](revision-tecnica.md); lectura y firma del equipo y demo
+presencial pendientes.
+**Tag:** `v0.2-hito2` (snapshot integrado con pruebas propias; publicado el 2026-12-04).
 
 ## Qué funciona
 `make` y `make test-hito2`. Sentencias, ámbitos y diagnósticos implementados.
@@ -26,13 +28,16 @@ Hito 2: 14/14 pruebas superadas
 
 ![Pruebas del Hito 2 en Ubuntu: 14 de 14 superadas](captura_hito2_ubuntu.png)
 
-Ejecución de `make test-hito2` en Ubuntu (WSL) sobre `v0.2-hito2`, commit `5199f15`.
+Registro histórico de ejecución en Ubuntu (WSL), commit `5199f15`. Para la
+versión actual, consultar la ejecución del workflow de GitHub Actions enlazada
+en [validación](validacion.md).
 
 Resultado real en Linux: **Hito 2: 14/14 pruebas superadas**.
 Suite completa: 20/20. Casos adicionales: 24/24.
-También pasan con AddressSanitizer y UndefinedBehaviorSanitizer.
-La evidencia está en docs/validacion.md; las pruebas propias están en
-pruebas_propias/run.py sin alterar las doradas.
+El comando `make test-hito2` incluye 14 casos dorados y 7 casos propios del
+Hito 2. `make test` también corre la suite ampliada y las pruebas unitarias.
+Las pruebas propias están en `tests/propias/` y `pruebas_propias/`; las pruebas
+doradas permanecen intactas.
 
 ## Reparto de revisión
 Jesus Manuel Rangel Aviles: lexer, parser, AST y semántica.
