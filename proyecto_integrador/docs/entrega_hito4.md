@@ -24,6 +24,16 @@ con `make test-hito4`; el resultado actualizado se publica en [validacion.md](va
 En el CI del snapshot actual pasaron las 16 pruebas doradas y la prueba propia
 de backend (1/1).
 
+### Evidencia de GitHub Actions
+
+La ejecución [#43](https://github.com/bastorafael22-cloud/tecnm-lenguajes-automatas-2/actions/runs/48360729069)
+del workflow **Lenguajito - Hitos 1 a 4** terminó correctamente para `main`,
+commit `f1ceccb864feb47b9ac3263731a67b7e425a5b56`. El trabajo `pruebas` aparece
+exitoso. La captura corresponde a esa página de Actions; el enlace conserva el
+resultado verificable y los detalles de la ejecución.
+
+![Ejecución exitosa de GitHub Actions para Hito 4](captura_hito4_ci.png)
+
 ## Reparto de revisión
 Jesus Manuel Rangel Aviles: lexer, parser, AST y semántica.
 Rafael Antonio Castillo Basto: TAC, backend y pruebas.

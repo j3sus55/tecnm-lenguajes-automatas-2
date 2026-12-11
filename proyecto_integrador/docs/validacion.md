@@ -1,4 +1,14 @@
 # Validación reproducible
+
+## Ejecución actual en GitHub Actions
+
+El workflow [Lenguajito - Hitos 1 a 4, ejecución #43](https://github.com/bastorafael22-cloud/tecnm-lenguajes-automatas-2/actions/runs/48360729069)
+terminó correctamente para `main`, commit `f1ceccb864feb47b9ac3263731a67b7e425a5b56`.
+El trabajo `pruebas` finalizó con `success`; ejecutó las suites de Hitos 1–4 y
+la suite completa en Ubuntu. La captura está en
+[`captura_hito4_ci.png`](captura_hito4_ci.png). GitHub requiere iniciar sesión
+para ver los logs detallados de los pasos.
+
 ## Snapshot integrado actual
 
 Commit `cea6708aef8b2c754efcf9f18dd392f093424200` en este repositorio.
